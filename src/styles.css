@@ -661,15 +661,24 @@ section {
   letter-spacing: 0.08em;
 }
 
+/* El dibujo se escala por encima de su columna y desborda hacia la derecha
+   para que la línea del cerebro llegue hasta el borde de la pantalla. */
+.pro-hero {
+  overflow-x: clip;
+}
+
 .pro-hero__img {
-  max-width: 100%;
+  width: 135%;
+  max-width: none;
   height: auto;
   filter: none;
+  position: relative;
+  left: 8%;
 }
 
 @media (max-width: 992px) {
   .pro-hero__title { font-size: 2.8rem; }
-  .pro-hero__img { max-width: 400px; margin-top: 2rem; }
+  .pro-hero__img { width: 115%; left: 4%; margin-top: 2rem; }
 }
 
 @media (max-width: 768px) {
@@ -1672,5 +1681,90 @@ footer {
   }
   .stat-number-inline {
     font-size: 1.5rem;
+  }
+}
+
+/* ============ LOGOS: PRENSA Y PREMIOS ============ */
+.logos-section {
+  background-color: #fff;
+  padding: 4rem 0;
+}
+
+.logos-heading {
+  text-align: center;
+  color: var(--gray-dark);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.logos-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+}
+
+/* Los logos llegan en formatos muy dispares (unos recortados, otros con
+   fondo propio), así que se normalizan por altura dentro de una caja comun. */
+.logo-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64px;
+  padding: 0.5rem 0.75rem;
+}
+
+.logo-item img {
+  max-height: 100%;
+  max-width: 190px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Los que traen fondo propio (recortes de cartel) se redondean un poco
+   para que el rectangulo no destaque junto a los logos sin fondo. */
+.logo-item--boxed img {
+  border-radius: 4px;
+}
+
+.logos-awards {
+  margin-top: 3rem;
+}
+
+.logo-item--award {
+  height: 110px;
+}
+
+.logo-item--award img {
+  max-width: 260px;
+}
+
+/* El sello del premio es circular y el de soporte apaisado: a igual altura
+   el circulo se veria pequeño, asi que se le da algo mas de aire. */
+.logo-item--seal img {
+  max-width: 110px;
+}
+
+@media (max-width: 767.98px) {
+  .logos-section {
+    padding: 3rem 0;
+  }
+  .logos-grid {
+    gap: 1.75rem;
+  }
+  .logo-item {
+    height: 48px;
+  }
+  .logo-item img {
+    max-width: 140px;
+  }
+  .logo-item--award {
+    height: 64px;
+  }
+  .logo-item--award img {
+    max-width: 200px;
   }
 }
